@@ -11,4 +11,4 @@ Read and enforce BRAND.md before generating or editing any copy, documentation, 
 - Keep BRAND.md, rendered copy, social metadata, and generate-og.py aligned. Regenerate og-image.png after changing social copy or tokens.
 - `.assetsignore` excludes source, instructions, drafts, and tooling from hosting. `.gitignore` keeps drafts out of this public repository.
 - `/brand-post` lives in .claude/commands/brand-post.md. Run it with notes, a file path, or a git revision/range. Draft only; no posting or deployment from that command.
-- GitHub no longer generates or publishes blog posts on a schedule. The old scripts are historical, not the current editorial workflow.
+- Blog posts are never generated or published on a schedule. `auto_blog.py` and `AUTO_BLOG_SETUP.md` are historical; `.github/workflows/auto-blog.yml` runs checks only.
