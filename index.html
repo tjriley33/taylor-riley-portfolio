@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <title>Taylor Riley | Tax software, AI tools, technical leadership</title>
-  <meta name="description" content="I build reliable tax software and AI development tools, connecting domain expertise, system design, and team leadership to turn complex rules into software people can verify.">
+  <meta name="description" content="I build AI tools for tax developers. My work connects agents to the code, compiler and tests that tell us whether a change works.">
   <link rel="canonical" href="https://taylor-riley.com/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Taylor Riley | Software people can verify">
@@ -36,8 +36,8 @@
       <div class="hero-grid">
         <div>
           <h1 id="hero-title">Complex rules.<br>Software people<br>can verify.</h1>
-          <p class="intro">I build reliable tax software and AI development tools, connecting domain expertise, system design, and team leadership to turn complex rules into software people can verify.</p>
-          <div class="links"><a href="https://github.com/tjriley33">GitHub</a><a href="https://www.linkedin.com/in/taylor-riley-b662a964/">LinkedIn</a><a href="mailto:tjriley33@gmail.com">Email</a></div>
+          <p class="intro">I build AI tools for tax developers. My work connects agents to the code, compiler and tests that tell us whether a change works.</p>
+          <div class="links"><a href="Taylor_Riley_Resume.pdf" download>Résumé (PDF)</a><a href="https://github.com/tjriley33">GitHub</a><a href="https://www.linkedin.com/in/taylor-riley-b662a964/">LinkedIn</a><a href="mailto:tjriley33@gmail.com">Email</a></div>
         </div>
         <aside class="profile" aria-label="Background">
           <p><strong>15+ years in tax software</strong><br>From hands-on tax development and team leadership to AI engineering.</p>
@@ -46,30 +46,42 @@
       </div>
     </section>
     <section class="section now" id="now" aria-labelledby="now-title">
-      <div><p class="eyebrow">01 / Current focus</p><h2 id="now-title">Now</h2><p class="meta">Updated <time datetime="2026-11-09">November 9, 2026</time></p></div>
+      <div><p class="eyebrow">01 / Current focus</p><h2 id="now-title">Now</h2><p class="meta">Updated <time datetime="2026-12-14">December 14, 2026</time></p></div>
       <ul>
-        <li><strong>Tax knowledge with citations.</strong> Building a shared, versioned knowledge service over the forms and instructions our ingestion pipeline already collects, so answers point back to their source.</li>
-        <li><strong>AI with a verification path.</strong> Packaging tax-language rules, validators, and build and regression tools so developers can make bounded changes with AI help and check them against the real compiler.</li>
-        <li><strong>Measuring what it saves.</strong> Logging each assisted task and comparing it to baselines timed with the people doing the work, so the results show what changed and what didn't.</li>
+        <li><strong>Tracing an answer.</strong> I built a shared tax knowledge service that links answers to source material and lets developers follow dependencies across tax years.</li>
+        <li><strong>Testing an agent’s work.</strong> I build tools that run tax calculations and compare the results with values derived from the form instructions.</li>
+        <li><strong>Running agents at home.</strong> On my own infrastructure, I’m testing how much work a local agent can do safely while I’m away.</li>
       </ul>
     </section>
     <section class="section" id="work" aria-labelledby="work-title">
-      <div class="section-head"><div><p class="eyebrow">02 / Selected work</p><h2 id="work-title">Three problems. Working systems.</h2></div><span class="meta">Built, co-built, and put to use</span></div>
+      <div class="section-head"><div><p class="eyebrow">02 / Selected work</p><h2 id="work-title">How I check what I build</h2></div><span class="meta">Professional and independent projects</span></div>
       <div class="cards">
+        <article class="card"><span class="number">01 · Agent platforms</span><h3>Can the agent check the calculation?</h3>
+          <dl><dt>Problem</dt><dd>An agent could open a pull request for a tax form change. It couldn’t run the application to find out whether the result was right.</dd><dt>What I built</dt><dd>I built a headless test harness and an AWS AI-DLC plugin. The harness loads a return, sets fields and checks the results against values derived from the form instructions.</dd></dl>
+          <div class="result"><strong>Supervised pilot</strong><p>We tested a state form change in a test environment and followed the same online path a taxpayer would take.</p><p class="meta">Professional work · Human approval at key steps</p></div>
+        </article>
+        <article class="card"><span class="number">02 · Support engineering</span><h3>When should an agent ask a question?</h3>
+          <dl><dt>Problem</dt><dd>A plausible explanation can hide a software defect. A missing detail can also make a good question impossible to answer.</dd><dt>What I built</dt><dd>I built an agent that drafts a cited answer or asks for the missing information. I kept historical replies out of its search results so I could use them to evaluate its answers.</dd></dl>
+          <div class="result"><strong>Human review</strong><p>A reviewer decides what to send. I test how the agent handles both answered questions and tickets that needed a code fix.</p><p class="meta">Professional work · Support workflow</p></div>
+        </article>
+        <article class="card"><span class="number">03 · Personal infrastructure</span><h3>What can an agent do on its own?</h3>
+          <dl><dt>Problem</dt><dd>I wanted background tasks to use idle compute without getting in the way when someone needed the machine.</dd><dt>What I built</dt><dd>I built a worker that yields to interactive use. Code limits where it can write and how many edits it can make. A ledger lets me undo changes.</dd></dl>
+          <div class="result"><strong>79 of 84</strong><p>Answers passed deterministic checks on a held-out document task. I measured grounding separately.</p><p class="meta">Personal project · 14 cases, two settings, three repeats each</p></div>
+        </article>
         <article class="card">
-          <span class="number">01 · Change detection</span><h3>From a form notifier to a production pipeline</h3>
+          <span class="number">04 · Change detection</span><h3>From a form notifier to a production pipeline</h3>
           <dl><dt>Problem / context</dt><dd>Teams downloaded tax forms and compared revisions by hand. The same change could be reviewed several times before reaching a developer.</dd>
           <dt>Architecture / solution</dt><dd>I built the original notifier, then co-built the production platform with engineering colleagues: versioned documents, revision comparisons, change summaries, and links to the development work.</dd></dl>
           <div class="result"><strong>1 day</strong><p>From detecting revised Form 2441 instructions to shipping the corresponding calculation update.</p><p class="meta">August 25–26, 2026 · One prelaunch test-workflow example. Federal production launched August 28.</p></div>
         </article>
         <article class="card">
-          <span class="number">02 · Developer tooling</span><h3>Give AI the code context and the checks</h3>
+          <span class="number">05 · Developer tooling</span><h3>Give AI the code context and the checks</h3>
           <dl><dt>Problem / context</dt><dd>AI assistants invented syntax for proprietary tax languages and missed dependencies spread across repositories.</dd>
           <dt>Architecture / solution</dt><dd>I built code intelligence with 37 Model Context Protocol tools across 63 repositories, plus build and regression servers. Shared language rules give the model a reference; the real tools check its work.</dd></dl>
           <div class="result"><strong>160 returns</strong><p>Zero calculation differences in one Form 8801 conversion regression batch.</p><p class="meta">March 31, 2026 · Print differences remained. This result measures calculation parity in that batch.</p></div>
         </article>
         <article class="card">
-          <span class="number">03 · Data quality</span><h3>One form identity across disconnected systems</h3>
+          <span class="number">06 · Data quality</span><h3>One form identity across disconnected systems</h3>
           <dl><dt>Problem / context</dt><dd>Form titles varied across registries and work trackers. Fuzzy matching missed existing support and created duplicate work.</dd>
           <dt>Architecture / solution</dt><dd>I drove adoption of a persistent form key and built reconciliation scripts with a reviewable decision report. Approved decisions were applied and checked against the source systems.</dd></dl>
           <div class="result"><strong>332 → 0</strong><p>Open items remaining in the reconciliation tracking backlog.</p><p class="meta">Completed August 30, 2026 · Confirmed gaps and accepted exceptions were recorded separately.</p></div>
@@ -83,11 +95,11 @@
         <li><div><h3>Stable identity comes before automation</h3><p class="muted">Why matching records by their display names makes an automated workflow fragile.</p></div><span class="meta"><time datetime="2026-10-02">Oct 2, 2026</time><br>2 min read · Draft</span></li>
         <li><div><h3>Give AI a way to check its work</h3><p class="muted">Source context helps generate a change. A compiler and regression evidence help decide whether to keep it.</p></div><span class="meta"><time datetime="2026-10-02">Oct 2, 2026</time><br>2 min read · Draft</span></li>
       </ul>
-      <p><a href="blog.html">Browse the existing essay archive</a></p>
+      <p><a href="https://taylor-riley.com/blog.html">Browse the existing essay archive</a></p>
     </section>
-    <section class="section contact" id="contact" aria-labelledby="contact-title"><div><p class="eyebrow">04 / Get in touch</p><h2 id="contact-title">Working on a similar problem?</h2><p class="muted">Tax systems, AI development tools, or the process around them.</p></div><div class="links"><a href="mailto:tjriley33@gmail.com">tjriley33@gmail.com</a></div></section>
+    <section class="section contact" id="contact" aria-labelledby="contact-title"><div><p class="eyebrow">04 / Get in touch</p><h2 id="contact-title">Working on a similar problem?</h2><p class="muted">Tax systems, AI development tools, or the process around them.</p></div><div class="links"><a href="Taylor_Riley_Resume.pdf" download>Résumé (PDF)</a><a href="mailto:tjriley33@gmail.com">tjriley33@gmail.com</a></div></section>
   </main>
-  <footer><div><span>© 2026 Taylor Riley</span><span>Built with HTML, CSS, and clear intent.</span></div><div><a href="privacy.html">Privacy</a></div></footer>
+  <footer><div><span>© 2026 Taylor Riley</span><span>Built with HTML, CSS, and clear intent.</span></div><div><a href="https://taylor-riley.com/privacy.html">Privacy</a></div></footer>
 </div>
 <!-- Cloudflare Web Analytics: cookieless page counts; the page works without it. -->
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "1d63df6cd6634f7293bfbe6f8a527bd9"}'></script>
